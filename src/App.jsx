@@ -81,8 +81,15 @@ function SoundBooth(){return <group position={[0,0,6.2]} rotation={[0,0,0]} scal
 <Block p={[0,.13,8.05]} s={[12.8,.26,5.7]} c="#51463b"/>
 <Block p={[0,.275,8.05]} s={[12.5,.035,5.4]} c="#292d32"/>
 <Block p={[0,.92,10.72]} s={[12.2,1.25,.18]} c="#51483f"/>
-<Block p={[-6.18,.9,8.05]} s={[.18,1.15,5.25]} c="#655747"/>
-<Block p={[6.18,.9,8.05]} s={[.18,1.15,5.25]} c="#655747"/>
+{/* Side access openings: each side has a clear character-width passage */}
+{[-1,1].map(side=><group key={"entry"+side}>
+<Block p={[side*6.18,.9,6.35]} s={[.18,1.15,1.55]} c="#655747"/>
+<Block p={[side*6.18,.9,9.75]} s={[.18,1.15,1.55]} c="#655747"/>
+<Block p={[side*6.18,1.78,8.05]} s={[.18,.18,1.85]} c="#8b765e"/>
+<Block p={[side*6.18,.08,8.05]} s={[.2,.12,1.85]} c="#9b8062"/>
+<Block p={[side*6.18,.94,7.12]} s={[.12,1.8,.12]} c="#b69a72"/>
+<Block p={[side*6.18,.94,8.98]} s={[.12,1.8,.12]} c="#b69a72"/>
+</group>)}
 {/* Audio mixing desk */}
 <group position={[-2.15,.72,6.18]}>
 <Block p={[0,0,0]} s={[4.85,.18,1.28]} c="#171b20"/>
@@ -218,7 +225,7 @@ function BandSetup(){const white='#eee9df',black='#25282b',metal='#777b7e',red='
 </group>
 </group>}
 function FollowCamera({positionRef,zoom,cameraMode}){const target=new THREE.Vector3(),desired=new THREE.Vector3(),ahead=useRef(new THREE.Vector3()),lookTarget=useRef(new THREE.Vector3()),initialized=useRef(false);useFrame(({camera},d)=>{const p=positionRef.current;const seated=p.sitType==='chair';const facing=p.facing??Math.PI;const front=cameraMode==='front';const distance=(seated?3.8:4.35)*zoom*WORLD_SCALE;const height=(seated?.62:.82)*zoom*WORLD_SCALE;const worldScale=WORLD_SCALE*MAP_SIZE_SCALE;const centerZ=-10*worldScale;target.set(p.x*worldScale,(seated?.82:1.18)*worldScale,p.z*worldScale);const sideOffset=front? .62*WORLD_SCALE:0;desired.set(target.x+(front?1:-1)*Math.sin(facing)*distance-Math.cos(facing)*sideOffset,target.y+height,target.z+(front?1:-1)*Math.cos(facing)*distance+Math.sin(facing)*sideOffset);desired.x=THREE.MathUtils.clamp(desired.x,-24.2*worldScale,24.2*worldScale);desired.z=THREE.MathUtils.clamp(desired.z,-32.2*worldScale,12.2*worldScale);if(p.z<-16&&p.z>-22.5&&Math.cos(facing)>.35){desired.z=Math.max(desired.z,-23.15*worldScale);}ahead.current.set(front?target.x:target.x+Math.sin(facing)*.42*WORLD_SCALE,target.y,front?target.z:target.z+Math.cos(facing)*.42*WORLD_SCALE);if(!initialized.current){camera.position.copy(desired);lookTarget.current.copy(ahead.current);initialized.current=true}else{camera.position.lerp(desired,1-Math.exp(-d*4.5));lookTarget.current.lerp(ahead.current,1-Math.exp(-d*2.2));}camera.fov=front?34:38;camera.updateProjectionMatrix();camera.lookAt(lookTarget.current)});return null}
-const seatPositions=(()=>{const seats=[];const xs=[-20,-18.5,-17,-15.5,-14,-12.5,-11,-9.5,-8,-6.5,-5,5,6.5,8,9.5,11,12.5,14,15.5,17,18.5,20];const rows=Array.from({length:12},(_,i)=>5.4-i*1.42);for(let r=0;r<rows.length;r++)for(let c=0;c<xs.length;c++){const x=xs[c],z=rows[r]+1.55*(Math.abs(x)/20)**2;seats.push({x,z,rotation:Math.atan2(x,z+21.5)});}return seats})();
+const seatPositions=(()=>{const seats=[];const xs=[-20,-18.7,-17.4,-16.1,-14.8,-13.5,-12.2,-10.9,-9.6,-8.3,-7,7,8.3,9.6,10.9,12.2,13.5,14.8,16.1,17.4,18.7,20];const rows=Array.from({length:12},(_,i)=>5.4-i*1.62);for(let r=0;r<rows.length;r++)for(let c=0;c<xs.length;c++){const x=xs[c],z=rows[r]+1.55*(Math.abs(x)/20)**2;seats.push({x,z,rotation:Math.atan2(x,z+21.5)});}return seats})();
 const stageObstacles=[{x:-7.35,z:.8,r:.95},{x:0,z:-18.33,r:.78},{x:9.17,z:-17.42,r:.78},{x:9.17,z:-19.6,r:.78},{x:11.47,z:-20.8,r:.68},{x:11.38,z:-17.62,r:.58},{x:14.82,z:-18.56,r:1.72},{x:7.6,z:1.82,r:1.48},{x:11.0,z:1.82,r:.92}];
 
 const sanctuaryFlags=[
@@ -388,7 +395,7 @@ const FixedArchitecture=React.memo(function FixedArchitecture(){return <><ambien
 <OvalShell/><group scale={.65}><Block p={[0,.28,-29.25]} s={[22,.72,7.4]} c="#8b293b"/><Block p={[0,.28,-34.7]} s={[22,.72,3.6]} c="#8b293b"/><mesh position={[0,.641,-31.025]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[22,11.1]}/><meshStandardMaterial color="#8b293b" roughness={.96} side={THREE.DoubleSide}/></mesh>
 <Block p={[0,4.15,-37.5]} s={[28,7.8,.22]} c="#9b8062"/>{Array.from({length:13},(_,i)=><Block key={i} p={[0,.85+i*.55,-37.36]} s={[27.5,.055,.08]} c={i%2?"#765b42":"#b08c65"}/>)}
 <Block p={[0,2.05,-37.205]} s={[23,2.15,.055]} c="#a83e50"/><Block p={[0,2.05,-37.16]} s={[21.9,1.88,.025]} c="#b94b5b"/>
-<Block p={[0,3.1,-36.6]} s={[14.2,4.15,.16]} c="#171a1d"/><Block p={[0,3.1,-36.49]} s={[13.75,3.72,.04]} c="#d9f1ef"/><Block p={[0,4.42,-36.455]} s={[13.35,.045,.02]} c="#9bcbd0"/>
+<Block p={[0,6.5,-36.6]} s={[14.2,4.15,.16]} c="#171a1d"/><Block p={[0,6.5,-36.49]} s={[13.75,3.72,.04]} c="#d9f1ef"/><Block p={[0,7.82,-36.455]} s={[13.35,.045,.02]} c="#9bcbd0"/>
 <group position={[-17.3,3.45,-36.58]}><Block p={[0,0,0]} s={[5.7,3.35,.18]} c="#111316"/><Block p={[0,0,-.105]} s={[5.45,3.08,.035]} c="#080a0c"/></group><group position={[17.3,3.45,-36.58]}><Block p={[0,0,0]} s={[5.7,3.35,.18]} c="#111316"/><Block p={[0,0,-.105]} s={[5.45,3.08,.035]} c="#080a0c"/></group>
 <Block p={[0,.72,-27.1]} s={[22,.32,.24]} c="#5e202e"/><Block p={[-6.6,.12,-25.1]} s={[8.8,.24,1.05]} c="#762638"/><Block p={[6.6,.12,-25.1]} s={[8.8,.24,1.05]} c="#762638"/><Block p={[-6.6,.28,-25.65]} s={[8.8,.16,.72]} c="#8b293b"/><Block p={[6.6,.28,-25.65]} s={[8.8,.16,.72]} c="#8b293b"/>
 <Block p={[0,1.08,-28.2]} s={[1.55,1.35,.9]} c="#79533b"/><Block p={[0,.78,-27.7]} s={[2.5,.12,1.2]} c="#a7835e"/><BandSetup/></group>
