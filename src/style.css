@@ -133,3 +133,12 @@ nav button:hover{color:#62452f}
 .entry-submit{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:#896747;color:white;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
 .entry-submit:disabled{opacity:.5}
 .entry-foot{margin:23px 0 0;color:#a18e78;font-size:10px}
+
+
+/* Keep the community chat composer visible when the mobile keyboard opens */
+.chat-drawer{display:flex;flex-direction:column;height:100dvh;min-height:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));}
+.chat-drawer h2{flex:0 0 auto;padding-right:42px;}
+.chat-drawer .messages{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;padding-bottom:10px;overscroll-behavior:contain;}
+.chat-drawer .compose{position:sticky;left:auto;right:auto;bottom:0;flex:0 0 auto;margin:10px 0 0;padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,250,244,.92),#fffaf4 35%);}
+.chat-drawer .compose input{min-width:0;min-height:44px;}
+.chat-drawer .compose button{flex:0 0 48px;width:48px;min-height:44px;display:grid;place-items:center;}
