@@ -10,6 +10,11 @@ permissions:
   contents: read
   deployments: write
 
+# Prevent overlapping Cloudflare deployments from racing each other.
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
