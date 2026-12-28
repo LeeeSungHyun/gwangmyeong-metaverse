@@ -253,3 +253,18 @@ nav button:hover{color:#62452f}
     height:48px!important;min-height:48px!important;
   }
 }
+
+
+/* Persistent prayer request board in front of the sound booth */
+.prayer-board-display{width:260px;min-height:150px;padding:10px 12px;border:1px solid rgba(153,119,80,.5);border-radius:5px;background:rgba(250,244,233,.97);color:#5b4632;font-family:'Noto Sans KR',sans-serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);}
+.prayer-board-heading{margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid #d8c6ad;text-align:center;font-size:14px;font-weight:800;letter-spacing:1px;color:#68472d;}
+.prayer-board-items{display:flex;flex-direction:column;gap:5px;min-height:78px;}
+.prayer-board-item{display:flex;flex-direction:column;gap:1px;padding:3px 5px;border-radius:4px;background:rgba(231,218,199,.55);font-size:9px;line-height:1.35;}
+.prayer-board-item b{font-size:9px;color:#86613d;}
+.prayer-board-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:#514337;}
+.prayer-board-empty{margin:20px 0;text-align:center;font-size:10px;color:#8c7963;}
+.prayer-board-display button{display:block;width:100%;margin-top:7px;padding:6px;border:0;border-radius:5px;background:#896747;color:#fff;font:700 10px 'Noto Sans KR',sans-serif;cursor:pointer;}
+.prayer-count{display:block;margin-top:5px;text-align:right;color:#9b8874;font-size:10px;}
+.prayer-error{padding:9px 11px;border-radius:8px;background:#f7e9e5;color:#874c43!important;font-size:12px!important;}
+.prayer-records article p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.prayer-records article b{color:#705236;}
