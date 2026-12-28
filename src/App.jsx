@@ -55,7 +55,7 @@ function Person({p,positionRef}){
     {[-1,1].map(side=><mesh key={side} position={[side*.337,1.055,.025]} scale={[.055,.17,.075]} castShadow><capsuleGeometry args={[1,.16,8,14]}/><meshStandardMaterial color={hair} roughness={.96}/></mesh>)}
    </>}
    {!female&&variant===1&&<>
-    {[-.29,-.15,0,.15,.29].map((x,i)=><mesh key={x} position={[x,1.48+(i%2)*.055,.015]} rotation={[0,0,(i-2)*-.16]} scale={[.085,.21+(i%2)*.035,.09]} castShadow><coneGeometry args={[.115,.38,7]}/><meshStandardMaterial color={hair} roughness={.96}/></mesh>)}
+    {[-.29,-.15,0,.15,.29].map((x,i)=><mesh key={x} position={[x,1.48+(i%2)*.055,.015]} rotation={[0,0,(i-2)*-.16]} scale={[1,1+(i%2)*.16,1]} castShadow><coneGeometry args={[.115,.38,7]}/><meshStandardMaterial color={hair} roughness={.96}/></mesh>)}
     {[-1,1].map(side=><mesh key={side} position={[side*.337,1.06,.02]} scale={[.05,.15,.07]} castShadow><capsuleGeometry args={[1,.15,8,14]}/><meshStandardMaterial color={hair} roughness={.96}/></mesh>)}
    </>}
    {!female&&variant===2&&<>
