@@ -142,3 +142,13 @@ nav button:hover{color:#62452f}
 .chat-drawer .compose{position:sticky;left:auto;right:auto;bottom:0;flex:0 0 auto;margin:10px 0 0;padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,250,244,.92),#fffaf4 35%);}
 .chat-drawer .compose input{min-width:0;min-height:44px;}
 .chat-drawer .compose button{flex:0 0 48px;width:48px;min-height:44px;display:grid;place-items:center;}
+
+/* Entry avatar chooser */
+.entry-gender-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 14px}
+.entry-gender-tabs button{min-height:42px;border:1px solid #e4d8c9;border-radius:10px;background:#fff;color:#806a53;font:600 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.entry-gender-tabs button.selected{border-color:#896747;background:#896747;color:#fff;box-shadow:0 3px 10px rgba(93,61,36,.16)}
+.entry-avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:8px 0 5px}
+.entry-avatar-grid button{min-width:0;padding:8px 3px 7px;border:1px solid #e4d8c9;border-radius:11px;background:#fff;color:#806a53;font:600 10px 'Noto Sans KR',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.entry-avatar-grid button.selected{border:2px solid #896747;background:#f5eee5;color:#5e422b;padding:7px 2px 6px}
+.entry-avatar-preview{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.72)}
+@media(max-width:380px){.entry-card{padding:28px 18px 22px}.entry-avatar-grid{gap:4px}.entry-avatar-grid button{font-size:9px}.entry-avatar-preview{width:34px;height:34px}}
