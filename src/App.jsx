@@ -390,6 +390,7 @@ function StageRig(){return <group scale={.65}>
 {[-12,-8,-4,0,4,8,12].map((x,i)=><group key={i} position={[x,8.75,-31.2]}><mesh><cylinderGeometry args={[.23,.16,.42,16]}/><meshStandardMaterial color="#22272c" metalness={.55}/></mesh><mesh position={[0,-.25,0]}><circleGeometry args={[.13,20]}/><meshBasicMaterial color={i%2?"#fff1d8":"#dcecff"}/></mesh><pointLight position={[0,-.3,.45]} intensity={1.2} distance={10} color={i%2?"#ffe4c0":"#dcecff"}/></group>)}
 {[-1,1].map(side=><group key={"fill"+side} position={[side*19.5,4.8,-29.6]}><Block p={[0,0,0]} s={[1.15,2.35,.9]} c="#171a1d"/><mesh position={[0,0,.47]}><circleGeometry args={[.36,24]}/><meshStandardMaterial color="#090b0d"/></mesh></group>)}
 </group>}
+function EventBannerArtwork({variant}){const texture=useMemo(()=>{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=1600;const c=canvas.getContext('2d');const left=variant==='left';const bg=c.createLinearGradient(0,0,0,1600);bg.addColorStop(0,left?'#294844':'#6b2639');bg.addColorStop(.5,left?'#172f2d':'#451725');bg.addColorStop(1,left?'#102421':'#2b101b');c.fillStyle=bg;c.fillRect(0,0,640,1600);c.strokeStyle='#d6b66f';c.lineWidth=12;c.strokeRect(22,22,596,1556);c.lineWidth=3;c.strokeRect(42,42,556,1516);c.fillStyle='#d9bd7e';c.font='bold 48px sans-serif';c.textAlign='center';c.textBaseline='middle';if(left){c.fillText('신년',320,190);c.fillStyle='#fff8e8';c.font='bold 82px sans-serif';c.fillText('금식기도회',320,310);c.fillStyle='#d6b66f';c.fillRect(155,390,330,5);c.fillStyle='#f4e8ce';c.font='bold 43px sans-serif';c.fillText('새해의 첫 시간을',320,485);c.fillText('주님께 드립니다',320,550);c.fillStyle='#e7c77f';c.font='bold 58px sans-serif';c.fillText('특별',320,760);c.fillStyle='#fff8e8';c.font='bold 70px sans-serif';c.fillText('저녁기도회',320,860);c.fillStyle='#f4e8ce';c.font='42px sans-serif';c.fillText('함께 모여 기도하며',320,1100);c.fillText('말씀과 성령으로 새롭게',320,1180);c.fillStyle='#d9bd7e';c.font='bold 36px sans-serif';c.fillText('광명교회',320,1430)}else{c.fillStyle='#f1d18a';c.font='bold 42px sans-serif';c.fillText('광명교회 선포',320,190);c.fillStyle='#fff5dc';c.font='bold 132px sans-serif';c.fillText('3년',320,390);c.fillStyle='#f1d18a';c.font='bold 120px sans-serif';c.fillText('대부흥',320,555);c.fillStyle='#d6b66f';c.fillRect(155,650,330,5);c.fillStyle='#fff0d5';c.font='bold 48px sans-serif';c.fillText('다시 타오르는',320,790);c.font='bold 60px sans-serif';c.fillText('기도의 불길',320,885);c.fillStyle='#f1d18a';c.font='bold 44px sans-serif';c.fillText('예배의 회복',320,1080);c.fillText('다음 세대의 부흥',320,1160);c.fillStyle='#fff0d5';c.font='bold 40px sans-serif';c.fillText('주여, 부흥을 주소서',320,1430)}const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;return t},[variant]);return <mesh position={[0,0,.125]}><planeGeometry args={[1.96,5.12]}/><meshBasicMaterial map={texture} toneMapped={false}/></mesh>}
 const FixedArchitecture=React.memo(function FixedArchitecture(){return <><ambientLight intensity={1.05}/><directionalLight position={[-12,18,16]} intensity={1.65} castShadow/><pointLight position={[0,8,-34]} intensity={24} distance={42} color="#ffe3c2"/>
 <mesh position={[0,.005,-10]} rotation={[-Math.PI/2,0,0]} receiveShadow><shapeGeometry args={[sanctuaryFloorShape]}/><meshStandardMaterial color="#b6a58e" roughness={.94} side={THREE.DoubleSide}/></mesh>
 <OvalShell/><group scale={.65}><Block p={[0,.28,-29.25]} s={[22,.72,7.4]} c="#8b293b"/><Block p={[0,.28,-34.7]} s={[22,.72,3.6]} c="#8b293b"/><mesh position={[0,.641,-31.025]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[22,11.1]}/><meshStandardMaterial color="#8b293b" roughness={.96} side={THREE.DoubleSide}/></mesh>
@@ -407,30 +408,12 @@ const FixedArchitecture=React.memo(function FixedArchitecture(){return <><ambien
  <group position={[-8.35,4.35,-36.28]}>
   <Block p={[0,0,0]} s={[2.18,5.35,.16]} c="#172b2b"/>
   <Block p={[0,2.69,.015]} s={[2.28,.09,.2]} c="#c6a45f"/><Block p={[0,-2.69,.015]} s={[2.28,.09,.2]} c="#c6a45f"/>
-  <Block p={[0,0,.095]} s={[1.96,5.12,.025]} c="#203b38"/>
-  <Text position={[0,1.83,.12]} fontSize={.32} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#f2d99d">신년</Text>
-  <Text position={[0,1.35,.12]} fontSize={.43} maxWidth={1.8} textAlign="center" anchorX="center" anchorY="middle" color="#fff8e8">금식기도회</Text>
-  <Block p={[0,.91,.13]} s={[1.18,.025,.025]} c="#d4b56e"/>
-  <Text position={[0,.52,.12]} fontSize={.19} maxWidth={1.75} textAlign="center" anchorX="center" anchorY="middle" color="#f4e7c8">새해의 첫 시간을</Text>
-  <Text position={[0,.22,.12]} fontSize={.19} maxWidth={1.75} textAlign="center" anchorX="center" anchorY="middle" color="#f4e7c8">주님께 드립니다</Text>
-  <Text position={[0,-.55,.12]} fontSize={.31} maxWidth={1.8} textAlign="center" anchorX="center" anchorY="middle" color="#e8c77c">특별</Text>
-  <Text position={[0,-.98,.12]} fontSize={.34} maxWidth={1.82} textAlign="center" anchorX="center" anchorY="middle" color="#fff8e8">저녁기도회</Text>
-  <Text position={[0,-1.65,.12]} fontSize={.17} maxWidth={1.8} textAlign="center" anchorX="center" anchorY="middle" color="#f4e7c8">함께 모여 기도하며</Text>
-  <Text position={[0,-1.96,.12]} fontSize={.17} maxWidth={1.8} textAlign="center" anchorX="center" anchorY="middle" color="#f4e7c8">말씀과 성령으로 새롭게</Text>
+  <EventBannerArtwork variant="left"/>
  </group>
  <group position={[8.35,4.35,-36.28]}>
   <Block p={[0,0,0]} s={[2.18,5.35,.16]} c="#431b29"/>
   <Block p={[0,2.69,.015]} s={[2.28,.09,.2]} c="#e0b85e"/><Block p={[0,-2.69,.015]} s={[2.28,.09,.2]} c="#e0b85e"/>
-  <Block p={[0,0,.095]} s={[1.96,5.12,.025]} c="#5a2030"/>
-  <Text position={[0,1.85,.12]} fontSize={.23} maxWidth={1.8} textAlign="center" anchorX="center" anchorY="middle" color="#f4d58b">광명교회 선포</Text>
-  <Text position={[0,1.25,.12]} fontSize={.5} maxWidth={1.82} textAlign="center" anchorX="center" anchorY="middle" color="#fff5dc">3년</Text>
-  <Text position={[0,.66,.12]} fontSize={.46} maxWidth={1.82} textAlign="center" anchorX="center" anchorY="middle" color="#f5d27b">대부흥</Text>
-  <Block p={[0,.19,.13]} s={[1.18,.025,.025]} c="#e0b85e"/>
-  <Text position={[0,-.28,.12]} fontSize={.2} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#fff0d5">다시 타오르는</Text>
-  <Text position={[0,-.62,.12]} fontSize={.25} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#fff5dc">기도의 불길</Text>
-  <Text position={[0,-1.16,.12]} fontSize={.19} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#f4d58b">예배의 회복</Text>
-  <Text position={[0,-1.48,.12]} fontSize={.19} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#f4d58b">다음 세대의 부흥</Text>
-  <Text position={[0,-2.02,.12]} fontSize={.17} maxWidth={1.78} textAlign="center" anchorX="center" anchorY="middle" color="#fff0d5">주여, 부흥을 주소서</Text>
+  <EventBannerArtwork variant="right"/>
  </group>
  <BandSetup/></group>
 <FlagGallery/><SoundBooth/><SeatField/><StageRig/></>});
