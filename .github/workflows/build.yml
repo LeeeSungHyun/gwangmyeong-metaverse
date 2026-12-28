@@ -38,6 +38,36 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Verify Supabase credentials are embedded in client bundle
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const url = process.env.VITE_SUPABASE_URL || '';
+          const key = process.env.VITE_SUPABASE_ANON_KEY || '';
+          if (!url.startsWith('https://') || key.length < 40) {
+            console.error('Supabase build credentials are empty or malformed.');
+            process.exit(1);
+          }
+          const files = [];
+          const walk = dir => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (entry.isFile() && full.endsWith('.js')) files.push(full);
+            }
+          };
+          walk('dist');
+          const bundle = files.map(file => fs.readFileSync(file, 'utf8')).join('\\n');
+          if (!bundle.includes(url) || !bundle.includes(key)) {
+            console.error('Supabase credentials were not embedded in the generated client bundle.');
+            process.exit(1);
+          }
+          console.log('Verified: Supabase URL and anon key are embedded in the client bundle (values hidden).');
+          NODE
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       - name: Deploy to Cloudflare Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v4
