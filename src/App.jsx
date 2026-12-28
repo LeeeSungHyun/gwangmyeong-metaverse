@@ -404,19 +404,8 @@ function Hall({players,positionRef,cushions,zoom,cameraMode}){return <><color at
 function createPrayerMusic(initialVolume){const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return null;const ctx=new AudioCtx(),master=ctx.createGain(),filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2600;filter.Q.value=.35;master.gain.value=0;filter.connect(master);master.connect(ctx.destination);const chords=[[130.81,196,261.63,293.66,392],[98,196,246.94,293.66,392],[110,164.81,220,261.63,329.63],[87.31,174.61,220,261.63,349.23]];const voices=[];chords[0].forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i<2?'triangle':'sine';osc.frequency.value=hz;osc.detune.value=i%2?1.5:-1.5;gain.gain.value=[.075,.055,.035,.027,.018][i];osc.connect(gain);gain.connect(filter);osc.start();voices.push({osc,gain})});let chordIndex=0,noteIndex=0;const melody=[2,3,4,3,2,1,3,2];const notes=ctx.createOscillator(),noteGain=ctx.createGain();notes.type='sine';notes.frequency.value=chords[0][2];noteGain.gain.value=0;notes.connect(noteGain);noteGain.connect(filter);notes.start();const progression=window.setInterval(()=>{chordIndex=(chordIndex+1)%chords.length;chords[chordIndex].forEach((hz,i)=>voices[i].osc.frequency.setTargetAtTime(hz,ctx.currentTime,2.2));},9000);const melodyTimer=window.setInterval(()=>{const hz=chords[chordIndex][melody[noteIndex++%melody.length]];notes.frequency.setTargetAtTime(hz*2,ctx.currentTime,.08);noteGain.gain.cancelScheduledValues(ctx.currentTime);noteGain.gain.setTargetAtTime(.018,ctx.currentTime,.035);noteGain.gain.setTargetAtTime(0,ctx.currentTime+.65,.22)},2400);const setVolume=v=>master.gain.setTargetAtTime(Math.max(0,Math.min(1,v))*.42,ctx.currentTime,.7);setVolume(initialVolume);ctx.resume().catch(err=>console.warn('Audio resume failed',err));return{setVolume,pause:()=>{if(ctx.state==='running')ctx.suspend().catch(err=>console.warn('Audio suspend failed',err))},resume:()=>{if(ctx.state==='suspended')ctx.resume().catch(err=>console.warn('Audio resume failed',err))},stop:()=>{window.clearInterval(progression);window.clearInterval(melodyTimer);master.gain.setTargetAtTime(0,ctx.currentTime,.5);window.setTimeout(()=>{voices.forEach(v=>{try{v.osc.stop()}catch{}});try{notes.stop()}catch{}ctx.close().catch(err=>console.warn('Audio close failed',err))},1400)}}}const verses=['내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라. (빌립보서 4:13)','여호와는 나의 목자시니 내게 부족함이 없으리로다. (시편 23:1)','항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라. (데살로니가전서 5:16-18)'];
 const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;const supabaseAnonKey=import.meta.env.VITE_SUPABASE_ANON_KEY;const realtimeClient=supabaseUrl&&supabaseAnonKey?createClient(supabaseUrl,supabaseAnonKey):null;
 export default function App(){
- const inviteToken=new URLSearchParams(window.location.search).get('invite')||'';
- const [inviteStatus,setInviteStatus]=useState('checking');
  const [profile,setProfile]=useState({name:readStored('gm-name',''),gender:readStored('gm-gender','male'),color:readStored('gm-color',colors[0])});
  const [entered,setEntered]=useState(false);
- useEffect(()=>{
-  if(!inviteToken){setInviteStatus('missing');return}
-  let active=true;
-  fetch('/api/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:inviteToken})})
-   .then(async response=>{if(!response.ok)throw new Error('초대 링크 확인에 실패했습니다.');return response.json()})
-   .then(result=>{if(active)setInviteStatus(result.ok?'valid':'invalid')})
-   .catch(()=>{if(active)setInviteStatus('invalid')});
-  return()=>{active=false};
- },[inviteToken]);
  const updateProfile=(key,value)=>setProfile(current=>({...current,[key]:value}));
  const join=event=>{
   event.preventDefault();
@@ -432,10 +421,7 @@ export default function App(){
    <div className="entry-mark"><Church size={27}/></div>
    <p className="entry-eyebrow">GWANGMYEONG CHURCH</p>
    <h1>온라인 기도 공간</h1>
-   {inviteStatus==='checking'&&<p className="entry-message">초대 링크를 확인하고 있어요.</p>}
-   {inviteStatus==='missing'&&<div className="entry-notice"><b>초대 링크가 필요합니다.</b><p>광명교회 기도 공간은 초대받은 분만 입장할 수 있습니다. 전달받은 초대 링크를 통해 다시 접속해 주세요.</p></div>}
-   {inviteStatus==='invalid'&&<div className="entry-notice entry-error"><b>유효하지 않은 초대 링크입니다.</b><p>링크가 잘못되었거나 운영자가 초대 링크를 변경했을 수 있습니다. 초대한 분에게 새 링크를 요청해 주세요.</p></div>}
-   {inviteStatus==='valid'&&<form className="entry-form" onSubmit={join}>
+   <form className="entry-form" onSubmit={join}>
     <p className="entry-message">입장할 이름과 아바타를 선택해 주세요.</p>
     <label htmlFor="entry-name">닉네임</label>
     <input id="entry-name" value={profile.name} onChange={e=>updateProfile('name',e.target.value)} maxLength={12} required placeholder="닉네임 (최대 12자)" autoComplete="nickname"/>
@@ -446,7 +432,7 @@ export default function App(){
     <label>아바타 색상</label>
     <div className="entry-swatches">{colors.map(color=><button key={color} type="button" aria-label={color} aria-pressed={profile.color===color} className={profile.color===color?'selected':''} style={{background:color}} onClick={()=>updateProfile('color',color)}/>)}</div>
     <button className="entry-submit" type="submit">기도 공간 입장하기</button>
-   </form>}
+   </form>
    <p className="entry-foot">함께 머물고, 기도하고, 나누는 곳</p>
   </section>
  </main>;
