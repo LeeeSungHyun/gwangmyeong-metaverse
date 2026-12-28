@@ -1,4 +1,4 @@
-name: Build verification
+name: Build and deploy to Cloudflare Pages
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  deployments: write
 
 jobs:
   build:
@@ -26,3 +27,11 @@ jobs:
         run: node --check server/index.js
       - name: Build production bundle
         run: npm run build
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: "0c32e14d3c25aa8429fde38c9383f2e7"
+          command: pages deploy dist --project-name=gwangmyeong-metaverse
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
