@@ -83,5 +83,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: "0c32e14d3c25aa8429fde38c9383f2e7"
-          command: pages deploy dist --project-name=gwangmyeong-metaverse
+          command: pages deploy dist --project-name=gwangmyeong-metaverse --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
