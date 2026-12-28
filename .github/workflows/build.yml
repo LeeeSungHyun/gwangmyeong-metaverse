@@ -63,7 +63,11 @@ jobs:
             console.error('Supabase credentials were not embedded in the generated client bundle.');
             process.exit(1);
           }
-          console.log('Verified: Supabase URL and anon key are embedded in the client bundle (values hidden).');
+          if (bundle.includes('import.meta.env.VITE_SUPABASE_URL') || bundle.includes('import.meta.env.VITE_SUPABASE_ANON_KEY')) {
+            console.error('Supabase environment references remain unresolved in the generated client bundle.');
+            process.exit(1);
+          }
+          console.log('Verified: Supabase credentials are embedded and both runtime environment references are resolved (values hidden).');
           NODE
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
