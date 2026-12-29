@@ -130,6 +130,7 @@ async function createBot(index) {
       }
     });
 
+  bots.push({ client, channel, timer: null, player });
   await ready;
   const phase = angle;
   const timer = setInterval(() => {
@@ -149,10 +150,10 @@ async function createBot(index) {
       .catch(error => console.error(`[${player.name}] broadcast error:`, error.message));
   }, intervalMs);
 
-  bots.push({ client, channel, timer, player });
+  bots[bots.length - 1].timer = timer;
 }
 
-async function shutdown() {
+async function shutdown(exitCode = 0) {
   if (stopping) return;
   stopping = true;
   for (const bot of bots) clearInterval(bot.timer);
@@ -160,7 +161,7 @@ async function shutdown() {
   await Promise.allSettled(bots.map(bot => bot.client.removeAllChannels()));
   report();
   console.log('Test clients disconnected. No repository production files or Cloudflare deployment were changed by running this script.');
-  process.exit(0);
+  process.exit(exitCode);
 }
 
 process.on('SIGINT', shutdown);
@@ -182,6 +183,5 @@ try {
 } catch (error) {
   metrics.failed++;
   console.error('Load test failed:', error.message);
-  await shutdown();
-  process.exitCode = 1;
+  await shutdown(1);
 }
