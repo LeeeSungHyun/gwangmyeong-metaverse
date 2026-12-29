@@ -22,11 +22,16 @@
 
 
 /* Ambient prayer music controls */
-.music-control{position:absolute;top:18px;right:18px;z-index:4;display:flex;align-items:center;gap:11px;padding:7px 11px;border:1px solid #fff;border-radius:14px;background:#fffaf0ed;box-shadow:0 4px 16px #543a2518}
+.music-control{position:absolute;top:18px;right:18px;z-index:4;display:flex;flex-direction:column;gap:6px;width:250px;padding:8px 11px;border:1px solid #fff;border-radius:14px;background:#fffaf0ed;box-shadow:0 4px 16px #543a2518}
+.music-control-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .music-toggle{display:flex;align-items:center;gap:7px;border:0;background:transparent;color:#80664d;font:600 11px 'Noto Sans KR',sans-serif;white-space:nowrap;cursor:pointer}
 .music-control label{display:flex;align-items:center}
-.music-control input[type=range]{width:88px;height:4px;accent-color:#956e4d;cursor:pointer}
-@media(max-width:650px){.music-control{top:12px;right:10px;gap:6px;padding:6px 8px}.music-toggle{font-size:9px;gap:4px}.music-toggle svg{width:14px;height:14px}.music-control input[type=range]{width:58px}}
+.music-control input[type=range]{height:4px;accent-color:#956e4d;cursor:pointer}
+.music-volume input[type=range]{width:72px}
+.music-seek{display:flex;align-items:center;gap:7px;color:#80664d;font:500 9px 'Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+.music-seek input[type=range]{width:100%;min-width:0;flex:1}
+.music-seek input[type=range]:disabled{opacity:.45}
+@media(max-width:650px){.music-control{top:12px;right:10px;width:220px;gap:5px;padding:6px 8px}.music-toggle{font-size:9px;gap:4px}.music-toggle svg{width:14px;height:14px}.music-volume input[type=range]{width:58px}.music-seek{font-size:8px;gap:5px}}
 
 /* Immersive sanctuary refresh */
 header{background:rgba(255,250,244,.96);backdrop-filter:blur(14px);box-shadow:0 3px 18px rgba(69,47,29,.06)}
